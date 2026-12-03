@@ -1,0 +1,50 @@
+.logoloop {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  touch-action: pan-y;
+}
+
+.logoloop[data-draggable] {
+  cursor: grab;
+  user-select: none;
+}
+
+.logoloop[data-dragging] {
+  cursor: grabbing;
+}
+
+.logoloop__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.logoloop__list {
+  display: flex;
+  align-items: stretch;
+  gap: var(--logoloop-gap, 24px);
+  padding: 0;
+  padding-right: var(--logoloop-gap, 24px);
+  margin: 0;
+  list-style: none;
+}
+
+.logoloop__item {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: stretch;
+}
+
+.logoloop__content {
+  display: flex;
+  align-items: stretch;
+  text-decoration: none;
+  color: inherit;
+}
+
+.logoloop__node {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+}
