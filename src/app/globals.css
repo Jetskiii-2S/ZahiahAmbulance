@@ -46,3 +46,18 @@ input[type="time"]::-webkit-inner-spin-button {
   display: none;
   -webkit-appearance: none;
 }
+
+/* Animasi Draw Checkmark untuk Custom Select */
+@keyframes check-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-check-draw path {
+  stroke-dasharray: 24;
+  animation: check-draw 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

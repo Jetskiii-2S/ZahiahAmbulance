@@ -4,6 +4,15 @@ import React, { useState, useMemo, useRef } from 'react';
 import Image from 'next/image';
 import { SERVICES, AREA_RULES, BUSINESS_INFO } from '@/lib/constants';
 import { buildWhatsAppLink, buildDirectEmergencyCallLink } from '@/lib/whatsapp';
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import type { JenisLayanan, Pesanan } from '@/types';
 
 interface QuickOrderFormProps {
@@ -539,22 +548,24 @@ export default function QuickOrderForm({
               <label className="block text-xs font-bold text-slate-800">
                 1. Jenis Layanan Ambulans <span className="text-red-600">*</span>
               </label>
-              <div className="relative mt-1.5">
-                <select
+              <div className="mt-1.5">
+                <Select
                   value={jenisLayanan}
-                  onChange={(e) => setJenisLayanan(e.target.value as JenisLayanan)}
-                  className="w-full appearance-none rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 pr-10 text-xs sm:text-sm font-semibold text-slate-900 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-600/20 cursor-pointer"
+                  onValueChange={(val) => setJenisLayanan(val as JenisLayanan)}
+                  checkAnimation="draw"
                 >
-                  <option value="gawat-darurat">Gawat Darurat (Respon Cepat Medis)</option>
-                  <option value="kontrol-kesehatan">Kontrol Kesehatan / Antar-Jemput Pasien</option>
-                  <option value="kedukaan">Kedukaan / Transportasi Jenazah (Antar Pulau dan Kota)</option>
-                  <option value="standby-event">Standby Event & Acara Publik</option>
-                </select>
-                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-neutral-500">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4">
-                    <path fillRule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 0 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clipRule="evenodd" />
-                  </svg>
-                </div>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Pilih Jenis Layanan Ambulans" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      <SelectItem value="gawat-darurat">Gawat Darurat (Respon Cepat Medis)</SelectItem>
+                      <SelectItem value="kontrol-kesehatan">Kontrol Kesehatan / Antar-Jemput Pasien</SelectItem>
+                      <SelectItem value="kedukaan">Kedukaan / Transportasi Jenazah (Antar Pulau dan Kota)</SelectItem>
+                      <SelectItem value="standby-event">Standby Event &amp; Acara Publik</SelectItem>
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
               </div>
             </div>
 
