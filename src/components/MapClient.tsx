@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, Circle, useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
 import { BUSINESS_INFO, MAPBOX_ACCESS_TOKEN } from '@/lib/constants';
@@ -71,22 +71,29 @@ function MapAutoResizer({ centerPos }: { centerPos: [number, number] }) {
   const map = useMap();
 
   useEffect(() => {
-    map.invalidateSize();
-    map.setView(centerPos);
+    let active = true;
+    const safeInvalidate = () => {
+      if (!active) return;
+      try {
+        if (map.getContainer()) {
+          map.invalidateSize();
+        }
+      } catch {}
+    };
 
-    const t1 = setTimeout(() => {
-      map.invalidateSize();
-    }, 150);
+    try {
+      if (map.getContainer()) {
+        map.invalidateSize();
+        map.setView(centerPos);
+      }
+    } catch {}
 
-    const t2 = setTimeout(() => {
-      map.invalidateSize();
-    }, 500);
-
-    const t3 = setTimeout(() => {
-      map.invalidateSize();
-    }, 1200);
+    const t1 = setTimeout(safeInvalidate, 150);
+    const t2 = setTimeout(safeInvalidate, 500);
+    const t3 = setTimeout(safeInvalidate, 1200);
 
     return () => {
+      active = false;
       clearTimeout(t1);
       clearTimeout(t2);
       clearTimeout(t3);
@@ -104,6 +111,15 @@ export default function MapClient({
   selectedPos,
   className = 'h-[360px] w-full rounded-lg overflow-hidden border border-neutral-300',
 }: MapClientProps) {
+  // Memastikan MapContainer selalu mendapat DOM baru saat React 19 <Activity> / cacheComponents me-remount route
+  const [mapKey, setMapKey] = useState(0);
+
+  useEffect(() => {
+    return () => {
+      setMapKey((prev) => prev + 1);
+    };
+  }, []);
+
   const pusatOperasionalPos: [number, number] = [
     BUSINESS_INFO.baseLocation.coordinates.lat,
     BUSINESS_INFO.baseLocation.coordinates.lng,
@@ -114,6 +130,7 @@ export default function MapClient({
   return (
     <div className={className} style={{ minHeight: '320px' }}>
       <MapContainer
+        key={mapKey}
         center={effectiveCenter}
         zoom={zoom}
         scrollWheelZoom={false}
