@@ -128,7 +128,7 @@ export default function MapClient({
   const effectiveCenter = selectedPos || center;
 
   return (
-    <div className={className} style={{ minHeight: '320px' }}>
+    <div className={`relative z-0 ${className}`} style={{ minHeight: '320px' }}>
       <MapContainer
         key={mapKey}
         center={effectiveCenter}

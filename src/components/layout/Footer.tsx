@@ -122,9 +122,15 @@ export default function Footer() {
 
         {/* Garis batas bawah */}
         <div className="mt-12 border-t border-neutral-800 pt-6 text-xs text-neutral-500 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p>
-            &copy; 2026 {BUSINESS_INFO.name}. Hak Cipta Dilindungi.
-          </p>
+          <div className="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 text-center sm:text-left">
+            <p>
+              &copy; 2026 {BUSINESS_INFO.name}. Hak Cipta Dilindungi.
+            </p>
+            <span className="hidden sm:inline text-neutral-700">•</span>
+            <p className="text-neutral-400">
+              Website dibuat oleh <span className="font-light text-white">Zaki Maulana</span>
+            </p>
+          </div>
           <div className="flex gap-4">
             <Link href="/tentang" className="hover:text-neutral-400">
               Tentang Kami

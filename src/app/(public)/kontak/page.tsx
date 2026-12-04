@@ -117,7 +117,7 @@ export default function KontakPage() {
         </div>
 
         {/* Peta Lokasi */}
-        <div className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-xs">
+        <div className="relative z-0 overflow-hidden rounded-2xl border border-neutral-200 bg-white p-6 shadow-xs">
           <h2 className="text-xl font-bold text-slate-900 mb-4">
             Peta Lokasi & Wilayah Operasional
           </h2>
