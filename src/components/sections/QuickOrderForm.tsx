@@ -39,7 +39,7 @@ const SERVICE_GUIDES: Record<JenisLayanan, ServiceGuideConfig> = {
   'gawat-darurat': {
     badge: 'Prioritas Tanggap Darurat 24 Jam',
     badgeBg: 'bg-[#FF787A] text-white',
-    headlinePrefix: 'Panduan Kondisi ',
+    headlinePrefix: 'Panduan Pengisian Form Kondisi ',
     headlineHighlight: 'Gawat Darurat',
     headlineHighlightColor: 'text-[#FE0509]',
     subheadline:
@@ -90,7 +90,7 @@ const SERVICE_GUIDES: Record<JenisLayanan, ServiceGuideConfig> = {
   'kontrol-kesehatan': {
     badge: 'Transportasi Pasien & Rawat Jalan',
     badgeBg: 'bg-[#60C8F3] text-white',
-    headlinePrefix: 'Panduan ',
+    headlinePrefix: 'Panduan Pengisian Form ',
     headlineHighlight: 'Antar-Jemput Pasien',
     headlineHighlightColor: 'text-[#2D728F]',
     subheadline:
@@ -149,7 +149,7 @@ const SERVICE_GUIDES: Record<JenisLayanan, ServiceGuideConfig> = {
   'kedukaan': {
     badge: 'Layanan Takzim • Dalam & Antar Kota',
     badgeBg: 'bg-[#BEBEBE] text-slate-900',
-    headlinePrefix: 'Panduan ',
+    headlinePrefix: 'Panduan Pengisian Form ',
     headlineHighlight: 'Transportasi Jenazah',
     headlineHighlightColor: 'text-[#717171]',
     subheadline:
@@ -208,7 +208,7 @@ const SERVICE_GUIDES: Record<JenisLayanan, ServiceGuideConfig> = {
   'standby-event': {
     badge: 'Siaga Medis Event & Acara Publik',
     badgeBg: 'bg-[#5DBA98] text-white',
-    headlinePrefix: 'Panduan ',
+    headlinePrefix: 'Panduan Pengisian Form ',
     headlineHighlight: 'Siaga Standby Event',
     headlineHighlightColor: 'text-[#3B866B]',
     subheadline:
