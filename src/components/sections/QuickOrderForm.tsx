@@ -456,7 +456,7 @@ export default function QuickOrderForm({
 
   // Helper render ikon kotak panduan sesuai lampiran file gambar dari user
   const renderStepIcon = (type: StepItem['iconType'] | 'calender') => {
-    let iconSrc = '/images/icons/IconNotesPatient.svg';
+    let iconSrc = '/images/icons/Icon_NotesPatient.svg';
     let altText = 'Icon';
 
     switch (type) {
@@ -465,16 +465,16 @@ export default function QuickOrderForm({
         altText = 'Icon Map Point';
         break;
       case 'hospital':
-        iconSrc = '/images/icons/icon_Hospital.svg';
+        iconSrc = '/images/icons/Icon_Hospital.svg';
         altText = 'Icon Hospital';
         break;
       case 'calendar':
       case 'calender' as any:
-        iconSrc = '/images/icons/Icon_calender.svg';
+        iconSrc = '/images/icons/Icon_Calender.svg';
         altText = 'Icon Calender';
         break;
       case 'whatsapp':
-        iconSrc = '/images/icons/icon_Whatsapp.svg';
+        iconSrc = '/images/icons/Icon_Whatsapp.svg';
         altText = 'Icon WhatsApp';
         break;
       case 'clipboard':

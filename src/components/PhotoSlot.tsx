@@ -44,7 +44,7 @@ export default function PhotoSlot({
           className="object-cover transition-opacity duration-300"
         />
       ) : (
-        <div
+        <div 
           className="relative flex h-full w-full flex-col items-center justify-center p-4 text-center select-none"
           style={{
             backgroundImage:
