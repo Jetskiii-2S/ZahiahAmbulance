@@ -38,11 +38,11 @@ export default function HomePage() {
       {/* 7. Dokumentasi Foto Layanan */}
       <DokumentasiGallerySection />
 
-      {/* 8. Pertanyaan Umum (FAQ) */}
-      <FaqSection />
-
       {/* 8. Contoh Testimoni (Berlabel Jelas) */}
       <TestimoniSection />
+
+      {/* 9. Pertanyaan Umum (FAQ) */}
+      <FaqSection />
     </div>
   );
 }

@@ -19,9 +19,23 @@ export default function TentangPage() {
     <div className="bg-white py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
         
-        {/* Header & Nilai Pelayanan */}
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-7 space-y-4">
+        {/* Header & Nilai Pelayanan (CSS Float Layout agar teks mengalir di bawah foto) */}
+        <div className="flow-root">
+          {/* Sisi Kanan Atas: PhotoSlot Tim Operasional (Float Right di Desktop, Vertikal di Mobile) */}
+          <div className="mb-8 lg:float-right lg:w-[41%] lg:ml-8 lg:mb-6">
+            <div className="rounded-2xl border-2 border-neutral-300 p-2.5 bg-neutral-100 shadow-sm">
+              <PhotoSlot
+                src={timPhoto.src}
+                alt={timPhoto.label}
+                aspectRatio="16:9"
+                label={timPhoto.label}
+                priority={true}
+                className="rounded-xl"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-4">
             <span className="text-xs font-bold uppercase tracking-wider text-red-600">
               Profil Usaha
             </span>
@@ -29,18 +43,44 @@ export default function TentangPage() {
               Kesiapsiagaan Nyata untuk Setiap Detik yang Berharga
             </h1>
             <p className="text-base sm:text-lg text-neutral-700 leading-relaxed">
-              <strong>{BUSINESS_INFO.name}</strong> didirikan untuk memberikan
-              kemudahan akses transportasi medis dan penghantaran jenazah yang
-              cepat, manusiawi, dan terpercaya bagi warga Jabodetabek serta
-              keluarga di sekitarnya.
+              <strong>{BUSINESS_INFO.name}</strong> hadir sebagai layanan 
+              koordinasi transportasi medis dan penghantaran jenazah yang menghubungkan masyarakat dengan
+              jaringan organisasi ambulans mitra di wilayah Jakarta, Bogor, Depok, Tangerang, dan Bekasi (Jabodetabek).
             </p>
             <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
-              Kami memahami bahwa saat Anda menghubungi layanan ambulans, Anda
-              atau keluarga sedang berada dalam situasi yang membutuhkan kepastian
-              dan ketenangan. Karena itu, tim pengemudi dan kru medis kami dilatih
-              untuk bertindak cepat di jalan, berhati-hati dalam mobilisasi
-              pasien, dan memperlakukan keluarga dengan penuh empati serta rasa
-              hormat.
+              Kami percaya bahwa akses terhadap layanan ambulans tidak seharusnya dibatasi oleh jarak maupun keterbatasan satu organisasi. 
+              Melalui kolaborasi dengan berbagai organisasi ambulans lokal, Zahiah Ambulance berupaya memperluas jangkauan 
+              pelayanan agar masyarakat dapat memperoleh bantuan dari armada yang paling dekat dan memungkinkan untuk menjangkau lokasi penjemputan.
+            </p>
+            <p className='mt-6 text-sm sm:text-base text-neutral-600 leading-relaxed'>
+                Setiap permintaan layanan akan dikoordinasikan berdasarkan lokasi pasien, ketersediaan armada, jenis kebutuhan, 
+                serta kemampuan organisasi mitra dalam memberikan pelayanan. Dengan sistem ini, kami berupaya menghadirkan proses 
+                pemesanan yang lebih mudah, responsif, dan terkoordinasi.
+            </p>
+            <h2 className='mt-6 text-lg sm:text-base font-bold text-neutral-600 leading-relaxed'>
+                Satu Pintu, Dengan Jaringan Pelayanan yang Lebih Luas
+            </h2>
+            <p className='mt-6 text-sm sm:text-base text-neutral-600 leading-relaxed'>
+                Melalui Zahiah Ambulance, masyarakat dapat mengajukan pemesanan dan memperoleh informasi layanan melalui
+                satu saluran komunikasi. Koordinasi armada, konfirmasi layanan, serta administrasi pembayaran dikelola melalui 
+                <strong>Zahiah Ambulance</strong>, sementara pelaksanaan pelayanan di lapangan dilakukan oleh organisasi ambulans mitra yang ditugaskan. 
+            </p>
+            <h2 className='mt-6 text-lg sm:text-base font-bold text-neutral-600 leading-relaxed'>
+                Pelayanan yang Mengutamakan Kemanusiaan
+            </h2>
+            <p className='mt-6 text-sm sm:text-base text-neutral-600 leading-relaxed'>
+                Kami memahami bahwa setiap panggilan ambulans sering kali hadir dalam situasi yang tidak mudah bagi pasien maupun 
+                keluarga. Karena itu, kami mengedepankan prinsip kecepatan respons, keselamatan selama perjalanan, komunikasi yang 
+                jelas, dan pelayanan yang mengutamakan empati serta rasa hormat. 
+            </p>
+            <p className='mt-6 text-sm sm:text-base text-neutral-600 leading-relaxed'>
+                Lebih dari sekadar layanan transportasi, kami juga memiliki kepedulian terhadap masyarakat yang membutuhkan bantuan. 
+                Dalam kondisi dan kategori tertentu, pelayanan dapat diberikan secara gratis bagi masyarakat kurang mampu, kaum dhuafa, 
+                anak yatim piatu, dan fakir miskin sesuai kebijakan serta koordinasi organisasi ambulans yang bertugas.
+            </p>
+            <p className='mt-6 text-sm sm:text-base text-neutral-600 leading-relaxed'>
+                Bagi kami, setiap perjalanan memiliki tujuan yang sama: menghadirkan pertolongan, kepedulian, dan kemudahan 
+                akses pelayanan bagi sesama.
             </p>
 
             <div className="pt-2 flex flex-col sm:flex-row gap-3">
@@ -61,22 +101,7 @@ export default function TentangPage() {
             </div>
           </div>
 
-          {/* Sisi Kanan: PhotoSlot Tim Operasional */}
-          <div className="lg:col-span-5">
-            <div className="rounded-2xl border-2 border-neutral-300 p-2.5 bg-neutral-100 shadow-sm">
-              <PhotoSlot
-                src={timPhoto.src}
-                alt={timPhoto.label}
-                aspectRatio="16:9"
-                label={timPhoto.label}
-                priority={true}
-                className="rounded-xl"
-              />
-              <div className="mt-2 px-2 text-xs text-neutral-500 font-medium">
-                Kru operasional dan pengemudi siaga 24 jam untuk wilayah Jabodetabek.
-              </div>
-            </div>
-          </div>
+          <div className="clear-both" />
         </div>
 
         {/* 3 Pilar Layanan Kami */}
