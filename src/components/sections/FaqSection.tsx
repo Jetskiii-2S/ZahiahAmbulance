@@ -14,12 +14,12 @@ export default function FaqSection() {
 
   const faqs: FaqItem[] = [
     {
-      q: 'Apakah menyediakan layanan ambulans gratis?',
-      a: 'Ya. Kami memiliki kepedulian terhadap masyarakat yang membutuhkan bantuan, khususnya kaum dhuafa, anak yatim piatu, dan fakir miskin. Dalam kondisi tertentu, pelayanan dapat diberikan secara gratis berdasarkan kebijakan dan kesediaan organisasi atau pengemudi ambulans yang bertugas. Ketersediaan layanan gratis tidak bersifat otomatis dan perlu dikonfirmasikan terlebih dahulu.',
-    },
-    {
       q: 'Berapa lama estimasi armada tiba di lokasi penjemputan?',
       a: 'Estimasi kedatangan bergantung pada jarak organisasi ambulans mitra yang ditugaskan, kondisi lalu lintas, ketersediaan armada, serta kondisi jalan menuju lokasi. Setelah permintaan dikonfirmasi, tim kami akan melakukan koordinasi dengan organisasi mitra terdekat dan menyampaikan estimasi kedatangan berdasarkan informasi yang tersedia. Kami mengutamakan penyampaian estimasi yang realistis daripada memberikan janji waktu yang tidak dapat dipastikan.',
+    },
+    {
+      q: 'Apakah menyediakan layanan ambulans gratis?',
+      a: 'Ya. Kami memiliki kepedulian terhadap masyarakat yang membutuhkan bantuan, khususnya kaum dhuafa, anak yatim piatu, dan fakir miskin. Dalam kondisi tertentu, pelayanan dapat diberikan secara gratis berdasarkan kebijakan dan kesediaan organisasi atau pengemudi ambulans yang bertugas. Ketersediaan layanan gratis tidak bersifat otomatis dan perlu dikonfirmasikan terlebih dahulu.',
     },
     {
       q: 'Bagaimana sistem Zahiah Ambulance?',

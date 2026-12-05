@@ -17,31 +17,26 @@ export default function TentangPage() {
 
   return (
     <div className="bg-white py-12 sm:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
-        
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16"> 
         {/* Header & Nilai Pelayanan (CSS Float Layout agar teks mengalir di bawah foto) */}
-        <div className="flow-root">
           {/* Sisi Kanan Atas: PhotoSlot Tim Operasional (Float Right di Desktop, Vertikal di Mobile) */}
-          <div className="mb-8 lg:float-right lg:w-[41%] lg:ml-8 lg:mb-6">
-            <div className="rounded-2xl border-2 border-neutral-300 p-2.5 bg-neutral-100 shadow-sm">
-              <PhotoSlot
-                src={timPhoto.src}
-                alt={timPhoto.label}
-                aspectRatio="16:9"
-                label={timPhoto.label}
-                priority={true}
-                className="rounded-xl"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-4">
+          <div className="flow-root space-y-4">
             <span className="text-xs font-bold uppercase tracking-wider text-red-600">
               Profil Usaha
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight">
               Kesiapsiagaan Nyata untuk Setiap Detik yang Berharga
             </h1>
+            <div className="mb-8 lg:float-right lg:w-[41%] lg:ml-8 lg:mb-6">
+                <PhotoSlot
+                  src={timPhoto.src}
+                  alt={timPhoto.label}
+                  aspectRatio="16:9"
+                  label={timPhoto.label}
+                  priority={true}
+                  className="rounded-xl"
+                />
+            </div>
             <p className="text-base sm:text-lg text-neutral-700 leading-relaxed">
               <strong>{BUSINESS_INFO.name}</strong> hadir sebagai layanan 
               koordinasi transportasi medis dan penghantaran jenazah yang menghubungkan masyarakat dengan
@@ -146,6 +141,5 @@ export default function TentangPage() {
         </div>
 
       </div>
-    </div>
   );
 }
